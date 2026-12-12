@@ -52,8 +52,17 @@ dependencies {
 
     // Testing
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
+
+    // Spring Boot testing support (JUnit 5, Mockito, Spring Test)
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+
+    // Spring Security testing support
+    testImplementation 'org.springframework.security:spring-security-test'
 }
 
+tasks.named('test') {
+    useJUnitPlatform()
+}
 tasks.named('test') {
     useJUnitPlatform()
 }
