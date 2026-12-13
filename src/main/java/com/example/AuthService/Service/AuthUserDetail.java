@@ -15,9 +15,6 @@ public class AuthUserDetail implements UserDetails {
 
     public AuthUserDetail(User user) { this.user = user; }
 
-    public AuthUserDetail(User user, User user1) {
-        this.user = user1;
-    }
 
     public User getUser() { return user; }
 

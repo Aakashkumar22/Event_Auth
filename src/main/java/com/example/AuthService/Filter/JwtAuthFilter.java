@@ -65,8 +65,9 @@ public class JwtAuthFilter extends OncePerRequestFilter {
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
         String path = request.getServletPath();
-        return path.startsWith("/auth/signup")
-                || path.startsWith("/auth/signin")
+        return path.startsWith("/api/auth")
+                ||path.startsWith("/auth/register")
+                || path.startsWith("/auth/login")
                 || path.startsWith("/swagger-ui")
                 || path.startsWith("/v3/api-docs")
                 || path.startsWith("/actuator");

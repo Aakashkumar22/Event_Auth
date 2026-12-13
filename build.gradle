@@ -58,6 +58,13 @@ dependencies {
 
     // Spring Security testing support
     testImplementation 'org.springframework.security:spring-security-test'
+    dependencies {
+        // Your existing JUnit dependencies
+        testImplementation 'org.junit.jupiter:junit-jupiter'
+
+        // Key fix: explicitly add the JUnit Platform launcher
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    }
 }
 
 tasks.named('test') {

@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/auth")
+@RequestMapping("/api/auth")
 @RequiredArgsConstructor
 public class AuthController {
 
@@ -28,12 +28,12 @@ public class AuthController {
 
     @Value("${cookie.expiry}") private int cookieExpiry;
 
-    @PostMapping("/signup")
+    @PostMapping("/register")
     public ResponseEntity<UserResponseDto> signup(@Valid @RequestBody SignupRequestDto dto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(authService.signupPublic(dto));
     }
 
-    @PostMapping("/signin")
+    @PostMapping("/login")
     public ResponseEntity<?> signin(@Valid @RequestBody AuthRequestDto dto,
                                     HttpServletResponse response) {
         Authentication auth = authenticationManager.authenticate(
