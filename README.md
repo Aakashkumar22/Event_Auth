@@ -2,6 +2,9 @@
 
 A full-stack Event Booking System built for the Incubyte TDD Kata. It features a robust Spring Boot backend, a MySQL database, and a responsive Single Page Application (SPA) frontend built with Vanilla JavaScript and Tailwind CSS.
 
+## Click here for Demo of the Project
+```https://drive.google.com/file/d/1XvirgcHCCZxIyvOMuYmE7D25InfGjS7V/view?usp=sharing```
+
 ## ✨ Features
 - **Authentication:** JWT-based login and registration with Role-Based Access Control (Admin vs. User).
 - **Event Management (Admin):** Create, update, delete events, and add seats to existing events.
@@ -20,6 +23,7 @@ A full-stack Event Booking System built for the Incubyte TDD Kata. It features a
 - **Frontend:** HTML5, Vanilla JavaScript, Tailwind CSS (via CDN)
 - **Testing:** JUnit 5, Mockito, Spring Boot Test (MockMvc)
 - **Build Tool:** Gradle
+- 
 
 ---
 ##  🚀 Setup Instructions
