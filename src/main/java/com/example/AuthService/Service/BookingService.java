@@ -81,4 +81,5 @@ public class BookingService {
     public List<Booking> getUserBookings(User user) {
         return bookingRepository.findByUser(user);
     }
+
 }

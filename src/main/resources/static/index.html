@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Booking System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .hidden { display: none; }
+        .active { background-color: #4f46e5; color: white; }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+<!-- Navigation -->
+<nav class="bg-white shadow-md p-4 flex justify-between items-center">
+    <h1 class="text-xl font-bold text-indigo-600">Event Booking</h1>
+    <div id="nav-links" class="space-x-4 hidden md:flex">
+        <button onclick="showSection('events')" class="text-gray-600 hover:text-indigo-600 font-medium">Events</button>
+        <button onclick="showSection('bookings')" class="text-gray-600 hover:text-indigo-600 font-medium">My Bookings</button>
+        <button id="admin-nav-btn" onclick="showSection('admin')" class="text-gray-600 hover:text-indigo-600 font-medium hidden">Admin Panel</button>
+        <button onclick="logout()" class="text-red-500 hover:text-red-700 font-medium">Logout</button>
+    </div>
+</nav>
+
+<!-- Login / Register Section -->
+<div id="auth-section" class="flex justify-center items-center h-[80vh]">
+    <div class="bg-white p-8 rounded-lg shadow-lg w-96">
+        <h2 id="auth-title" class="text-2xl font-bold mb-6 text-center text-gray-800">Login</h2>
+        <form id="auth-form" onsubmit="handleAuth(event)">
+            <div class="mb-4">
+                <label class="block text-gray-700 text-sm font-bold mb-2">Email</label>
+                <input type="email" id="email" required class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+            <div class="mb-4" id="name-field" style="display: none;">
+                <label class="block text-gray-700 text-sm font-bold mb-2">Name</label>
+                <input type="text" id="name" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+            <div class="mb-6">
+                <label class="block text-gray-700 text-sm font-bold mb-2">Password</label>
+                <input type="password" id="password" required class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+            <button type="submit" id="auth-submit-btn" class="w-full bg-indigo-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-indigo-700 transition">Login</button>
+        </form>
+        <p id="toggle-auth" class="text-center text-sm text-gray-600 mt-4 cursor-pointer hover:text-indigo-600" onclick="toggleAuthMode()">Need an account? Register</p>
+        <p id="auth-error" class="text-red-500 text-sm text-center mt-2 hidden"></p>
+    </div>
+</div>
+
+<!-- Events Section -->
+<div id="events-section" class="hidden p-8 max-w-6xl mx-auto">
+    <h2 class="text-2xl font-bold mb-6 text-gray-800">Upcoming Events</h2>
+    <div id="events-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+</div>
+
+<!-- My Bookings Section -->
+<div id="bookings-section" class="hidden p-8 max-w-4xl mx-auto">
+    <h2 class="text-2xl font-bold mb-6 text-gray-800">My Bookings</h2>
+    <div id="bookings-list" class="space-y-4"></div>
+</div>
+<!-- Update Event Form (Hidden by default) -->
+<div id="update-event-container" class="hidden bg-white p-6 rounded-lg shadow-md mb-8 border-l-4 border-yellow-500">
+    <h3 class="text-xl font-bold mb-4">Update Event</h3>
+    <form id="update-event-form" onsubmit="updateEvent(event)">
+        <input type="hidden" id="upd-ev-id">
+        <div class="grid grid-cols-2 gap-4">
+            <input type="text" id="upd-ev-code" required class="p-2 border rounded">
+            <input type="text" id="upd-ev-name" required class="p-2 border rounded">
+            <input type="text" id="upd-ev-venue" required class="p-2 border rounded">
+            <input type="text" id="upd-ev-category" required class="p-2 border rounded">
+            <input type="datetime-local" id="upd-ev-date" required class="p-2 border rounded">
+            <input type="number" id="upd-ev-price" required step="0.01" class="p-2 border rounded">
+            <input type="number" id="upd-ev-seats" required class="p-2 border rounded">
+        </div>
+        <div class="mt-4 flex space-x-2">
+            <button type="submit" class="bg-yellow-500 text-white font-bold py-2 px-4 rounded hover:bg-yellow-600">Save Changes</button>
+            <button type="button" onclick="cancelUpdate()" class="bg-gray-400 text-white font-bold py-2 px-4 rounded hover:bg-gray-500">Cancel</button>
+        </div>
+    </form>
+</div>
+
+<!-- Admin Section -->
+<div id="admin-section" class="hidden p-8 max-w-4xl mx-auto">
+    <h2 class="text-2xl font-bold mb-6 text-gray-800">Admin Panel - Create Event</h2>
+    <form id="create-event-form" onsubmit="createEvent(event)" class="bg-white p-6 rounded-lg shadow-md mb-8">
+        <div class="grid grid-cols-2 gap-4">
+            <input type="text" id="ev-code" placeholder="Event Code (e.g. CONCERT-1)" required class="p-2 border rounded">
+            <input type="text" id="ev-name" placeholder="Event Name" required class="p-2 border rounded">
+            <input type="text" id="ev-venue" placeholder="Venue" required class="p-2 border rounded">
+            <input type="text" id="ev-category" placeholder="Category (e.g. Concert)" required class="p-2 border rounded">
+            <input type="datetime-local" id="ev-date" required class="p-2 border rounded">
+            <input type="number" id="ev-price" placeholder="Price" required step="0.01" class="p-2 border rounded">
+            <input type="number" id="ev-seats" placeholder="Seats Available" required class="p-2 border rounded">
+        </div>
+        <button type="submit" class="mt-4 bg-green-600 text-white font-bold py-2 px-4 rounded hover:bg-green-700">Create Event</button>
+    </form>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

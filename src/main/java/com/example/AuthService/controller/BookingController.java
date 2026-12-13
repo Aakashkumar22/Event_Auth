@@ -4,6 +4,7 @@ package com.example.AuthService.controller;
 import com.example.AuthService.Model.Booking;
 import com.example.AuthService.Model.User;
 import com.example.AuthService.Service.BookingService;
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -36,6 +37,8 @@ public class BookingController {
 
         return ResponseEntity.ok(bookingService.getUserBookings(user));
     }
+
+
 
     @PostMapping("/bookings/{id}/cancel")
     public ResponseEntity<Void> cancelBooking(
